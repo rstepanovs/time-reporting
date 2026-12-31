@@ -25,6 +25,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    restart: unless-stopped
 
   migrate:
     build:
@@ -57,6 +58,7 @@ services:
       - attachments:/var/lib/time-reporting/attachments
     ports:
       - "${BACKEND_PORT:-8000}:8000"
+    restart: unless-stopped
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -89,6 +91,7 @@ services:
         VITE_GIT_SHA: ${GIT_SHA:-}
     ports:
       - "${FRONTEND_PORT:-8080}:80"
+    restart: unless-stopped
     depends_on:
       - backend
 
